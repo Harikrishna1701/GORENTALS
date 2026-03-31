@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: rentit-platform
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rentit
+    username: postgres
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Options: none, validate, update, create, create-drop
+      # create-drop: Creates tables on startup and drops them on shutdown (good for development)
+      # update: Updates schema without dropping data (good for development)
+      # create: Creates tables on startup (drops existing data)
+      # validate: Validates schema without making changes
+      # none: No schema changes
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        format_sql: true  # Optional: Formats SQL output
+    show-sql: true  # Shows SQL in console (helpful for debugging)
+  
+  flyway:
+    enabled: false  # Disable Flyway if you're using Hibernate auto DDL
+    baseline-on-migrate: true
+  
+  security:
+    user:
+      name: admin
+      password: ${ADMIN_PASSWORD:admin123}
+  
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+razorpay:
+  key: ${RAZORPAY_KEY:rzp_test_xxx}
+  secret: ${RAZORPAY_SECRET:xxx}
+
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-change-in-production-min-32-characters-long}
+  expiration: 86400000 # 24 hours in milliseconds
+
+#app:
+#  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+#  admin-email: ${ADMIN_EMAIL:admin@rentit.com}
+  
+logging:
+  level:
+    com.rentit: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG  # Shows SQL queries
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # Shows SQL parameters
